@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Velora | Modern Blogging Studio</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fafafc;
+      color: #1a1e2b;
+      scroll-behavior: smooth;
+    }
+
+    /* modern gradient accents */
+    :root {
+      --primary: #3b3bff;
+      --primary-soft: #6366f1;
+      --secondary: #f97316;
+      --dark-bg: #0f0f1a;
+      --card-bg: #ffffff;
+      --glass: rgba(255, 255, 255, 0.7);
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 20px 25px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header / navbar */
+    .navbar {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.75);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 1rem 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #3b3bff, #f97316);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2d3a4a;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      border: 1px solid #ddd;
+      background: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      background: #f5f3ff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 2px 8px rgba(59, 59, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #2a2ad0;
+      transform: scale(0.97);
+    }
+
+    /* hero section */
+    .hero {
+      padding: 4rem 0 3rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #1e1e2f, #3b3bff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 1.2rem auto 0;
+      color: #4a5568;
+      font-size: 1.2rem;
+    }
+
+    /* blog form — modern card */
+    .blog-form-card {
+      background: var(--card-bg);
+      border-radius: 2rem;
+      box-shadow: var(--shadow-md);
+      padding: 2rem;
+      margin: 2rem 0 3rem;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1.5px solid #e9eef3;
+      border-radius: 1.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: 0.2s;
+      background: #fff;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    /* blog grid */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 2rem 0 1.5rem;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .blog-card {
+      background: white;
+      border-radius: 1.8rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #f0f2f5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 35px -20px rgba(0, 0, 0, 0.15);
+      border-color: #e2e8f0;
+    }
+
+    .card-header {
+      background: linear-gradient(145deg, #f8fafc, #ffffff);
+      padding: 1.5rem 1.5rem 0.5rem;
+    }
+
+    .badge-category {
+      display: inline-block;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.8rem;
+      border-radius: 40px;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.2px;
+    }
+
+    .blog-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.6rem;
+    }
+
+    .blog-excerpt {
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0.75rem 0;
+    }
+
+    .attachment-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #334155;
+      margin-top: 8px;
+      width: fit-content;
+    }
+
+    .attachment-info i {
+      font-size: 0.7rem;
+      color: var(--primary);
+    }
+
+    .card-footer {
+      padding: 1rem 1.5rem 1.5rem;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #94a3b8;
+      transition: 0.2s;
+      padding: 6px 10px;
+      border-radius: 40px;
+    }
+
+    .delete-btn:hover {
+      color: #ef4444;
+      background: #fee2e2;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: #f9f9fe;
+      border-radius: 2rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* MENU VIEW - Modern Button Grid */
+    .menu-view {
+      margin: 2rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .menu-btn {
+      background: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #1e293b;
+      border: 1px solid #eef2ff;
+    }
+
+    .menu-btn i {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .menu-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-soft);
+      background: #faf9ff;
+    }
+
+    /* FULL SCREEN IFRAME WRAPPER */
+    .full-screen-iframe-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0a0a0f;
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 1.2rem;
+      left: 1.5rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e293b;
+      z-index: 2001;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: 0.2s;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .back-btn:hover {
+      background: white;
+      transform: scale(0.97);
+      color: var(--primary);
+    }
+
+    .full-screen-iframe-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: white;
+    }
+
+    /* password modal */
+    .password-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+    }
+    .password-modal-content {
+      background: white;
+      border-radius: 2rem;
+      max-width: 400px;
+      width: 90%;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .password-modal-content input {
+      margin: 1rem 0;
+      text-align: center;
+    }
+    .password-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    /* attachment preview chip */
+    .file-attach-chip {
+      background: #f1f5f9;
+      border-radius: 60px;
+      padding: 0.5rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+    .remove-attach {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #ef4444;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: #111827;
+      color: #cbd5e1;
+      padding: 2rem 0;
+      text-align: center;
+      margin-top: 3rem;
+      border-radius: 2rem 2rem 0 0;
+    }
+    
+    footer a {
+      color: #a5b4fc;
+      text-decoration: none;
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .nav-inner {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .menu-btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full Screen Iframe Wrapper -->
+  <div class="full-screen-iframe-wrapper" id="iframe-view">
+    <a href="#" class="back-btn" id="backButton"><i class="fas fa-arrow-left"></i> Back to Menu</a>
+    <iframe id="target-frame" src="" title="Inspection Form | Velora"></iframe>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="logo"><i class="fas fa-feather-alt" style="margin-right: 6px;"></i> Velora</div>
+      <div class="nav-links">
+        <a href="#" id="homeNav">Home</a>
+        <a href="#" id="storiesNav">Stories</a>
+        <a href="https://script.google.com/macros/s/AKfycby1Ui0ULHliCIgGx3nkM88csy171-gE0YRqehf7tujnk1YUdsXxJUprFzQR3_4b3NYj/exec" id="inspireNav">Inspire</a>
+        <button class="btn-outline" id="newPostBtnNav"><i class="fas fa-plus-circle"></i> Write</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Publish your voice.<br>Shape the narrative.</h1>
+      <p>Minimal, modern, and made for creators — share your thoughts with the world.</p>
+    </div>
+
+    <!-- MENU VIEW -->
+    <div id="menu-view">
+      <div class="menu-view">
+        <button class="menu-btn" data-url="https://www.wikipedia.org/" data-embed="true">
+          <i class="fab fa-wikipedia-w"></i> Wikipedia
+        </button>
+        <button class="menu-btn" data-url="https://www.britannica.com/" data-embed="true">
+          <i class="fas fa-book-open"></i> Britannica
+        </button>
+        <button class="menu-btn" data-url="https://script.google.com/macros/s/AKfycby1Ui0ULHliCIgGx3nkM88csy171-gE0YRqehf7tujnk1YUdsXxJUprFzQR3_4b3NYj/exec" data-embed="true">
+          <i class="fas fa-scroll"></i> Gutenberg
+        </button>
+        <button class="menu-btn" data-url="https://news.ycombinator.com/" data-embed="true">
+          <i class="fab fa-hacker-news"></i> Hacker News
+        </button>
+        <button class="menu-btn" data-url="https://codepen.io/pen/" data-embed="true">
+          <i class="fab fa-codepen"></i> CodePen Live
+        </button>
+      </div>
+    </div>
+
+    <!-- Create Post Card (with attachment) -->
+    <div id="formContainer" style="display: none;">
+      <div class="blog-form-card">
+        <h2 style="margin-bottom: 1rem; font-weight: 700;"><i class="fas fa-pen-fancy"></i> Draft new story</h2>
+        <div class="form-row">
+          <div class="form-group" style="flex:2">
+            <input type="text" id="blogTitle" placeholder="Title *" autocomplete="off">
+          </div>
+          <div class="form-group" style="flex:1">
+            <input type="text" id="blogAuthor" placeholder="Author name *" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="text" id="blogCategory" placeholder="Category (e.g. Lifestyle, Tech, Mindset)">
+        </div>
+        <div class="form-group">
+          <textarea id="blogContent" placeholder="Write your story... *" rows="4"></textarea>
+        </div>
+        
+        <!-- ATTACHMENT SECTION -->
+        <div class="form-group">
+          <label style="font-weight: 500; display: block; margin-bottom: 8px;"><i class="fas fa-paperclip"></i> Attachment (optional):</label>
+          <input type="file" id="blogAttachment" accept="image/*,application/pdf,.txt,.doc,.docx">
+          <div id="attachmentPreview" style="margin-top: 8px;"></div>
+          <small style="color: #64748b;">Upload images, PDFs, or documents (max 5MB preview stored locally)</small>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+          <button class="btn-outline" id="cancelPostBtn">Cancel</button>
+          <button class="btn-primary" id="submitPostBtn">Publish post <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog posts header + filter -->
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;">
+      <div class="section-title">
+        <i class="fas fa-blog" style="color: var(--primary);"></i> 
+        Latest Chronicles
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <input type="text" id="searchInput" placeholder="🔍 Search posts..." style="padding: 0.5rem 1rem; border-radius: 60px; width: 200px;">
+      </div>
+    </div>
+
+    <!-- Dynamic Blog Grid -->
+    <div id="blogGrid" class="blog-grid"></div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><i class="far fa-copyright"></i> Velora — modern storytelling lab. Write fearlessly.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- BLOG DATA (localStorage) ----------
+    let posts = [];
+    const DELETE_PASSWORD = "velora2024"; // password required to delete any blog post
+
+    function loadPostsFromStorage() {
+      const stored = localStorage.getItem('velora_blog_posts');
+      if (stored) {
+        try {
+          posts = JSON.parse(stored);
+        } catch(e) { posts = []; }
+      } else {
+        posts = [
+          { id: 'post1', title: 'Why less is more in digital design', author: 'Elena K.', category: 'Design', content: 'Simplicity is the ultimate sophistication. In the age of information overload, minimal interfaces create breathing room for ideas. Velora embodies that philosophy.', date: new Date(Date.now() - 86400000 * 3).toISOString(), attachment: null },
+          { id: 'post2', title: 'The art of mindful blogging', author: 'Marcus Chen', category: 'Mindfulness', content: 'Writing should feel like a conversation with yourself. Take time, breathe, and let words flow naturally. Authenticity always wins over perfection.', date: new Date(Date.now() - 86400000 * 1).toISOString(), attachment: null },
+          { id: 'post3', title: 'AI & creativity: friends or foes?', author: 'Sophia Rivera', category: 'Tech', content: 'We stand at the intersection of human intuition and machine intelligence. The future belongs to those who collaborate, not compete. Write with heart.', date: new Date(Date.now() - 86400000 * 5).toISOString(), attachment: null }
+        ];
+        savePostsToStorage();
+      }
+      renderBlogPosts();
+    }
+
+    function savePostsToStorage() { localStorage.setItem('velora_blog_posts', JSON.stringify(posts)); }
+    
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const diffDays = Math.ceil(Math.abs(new Date() - date) / (1000 * 60 * 60 * 24));
+      if (diffDays === 0) return 'Today';
+      if (diffDays === 1) return 'Yesterday';
+      if (diffDays < 7) return `${diffDays} days ago`;
+      return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+    
+    function getExcerpt(content, maxLen = 100) { return content.length <= maxLen ? content : content.substring(0, maxLen).trim() + '…'; }
+    function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m] || m)); }
+    
+    // Helper to render attachment info
+    function renderAttachmentInfo(attachment) {
+      if (!attachment) return '';
+      const fileName = attachment.name || 'attachment';
+      const fileType = attachment.type || 'file';
+      let icon = '<i class="fas fa-paperclip"></i>';
+      if (fileType.startsWith('image/')) icon = '<i class="fas fa-image"></i>';
+      else if (fileType === 'application/pdf') icon = '<i class="fas fa-file-pdf"></i>';
+      return `<div class="attachment-info"><i class="fas fa-paperclip"></i> 📎 ${escapeHtml(fileName)} <a href="${attachment.dataURL}" target="_blank" style="margin-left: 6px; color: var(--primary); text-decoration: none;">preview</a></div>`;
+    }
+
+    function renderBlogPosts() {
+      const grid = document.getElementById('blogGrid');
+      const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+      let filteredPosts = posts.filter(p => p.title.toLowerCase().includes(searchTerm) || p.content.toLowerCase().includes(searchTerm) || p.author.toLowerCase().includes(searchTerm) || (p.category && p.category.toLowerCase().includes(searchTerm)));
+      filteredPosts.sort((a,b) => new Date(b.date) - new Date(a.date));
+      if (filteredPosts.length === 0) { grid.innerHTML = `<div class="empty-state"><i class="fas fa-newspaper" style="font-size: 2rem; opacity: 0.5; margin-bottom: 1rem; display: block;"></i> No stories found. Be the first to write! ✍️</div>`; return; }
+      grid.innerHTML = filteredPosts.map(post => `<div class="blog-card" data-id="${post.id}"><div class="card-header">${post.category ? `<span class="badge-category"><i class="fas fa-tag"></i> ${escapeHtml(post.category)}</span>` : `<span class="badge-category">Reflections</span>`}<div class="blog-title">${escapeHtml(post.title)}</div><div class="blog-excerpt">${escapeHtml(getExcerpt(post.content, 110))}</div>${post.attachment ? renderAttachmentInfo(post.attachment) : ''}</div><div class="card-footer"><div class="author"><i class="fas fa-user-circle" style="font-size: 1.2rem;"></i><span>${escapeHtml(post.author)}</span><span style="font-size: 0.7rem; color:#94a3b8;">• ${formatDate(post.date)}</span></div><button class="delete-btn" data-id="${post.id}" aria-label="delete post"><i class="fas fa-trash-alt"></i></button></div></div>`).join('');
+      
+      document.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => { 
+          e.stopPropagation(); 
+          const postId = btn.getAttribute('data-id');
+          promptPasswordForDelete(postId);
+        });
+      });
+    }
+    
+    // PASSWORD PROTECTED DELETE
+    function promptPasswordForDelete(postId) {
+      // create modal
+      const modal = document.createElement('div');
+      modal.className = 'password-modal';
+      modal.innerHTML = `
+        <div class="password-modal-content">
+          <i class="fas fa-lock" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem; display: block;"></i>
+          <h3>Confirm Deletion</h3>
+          <p style="margin: 0.5rem 0;">Enter admin password to permanently delete this post.</p>
+          <input type="password" id="deletePasswordInput" placeholder="Password" autocomplete="off" style="width: 100%;">
+          <div class="password-actions">
+            <button class="btn-outline" id="cancelDeleteBtn">Cancel</button>
+            <button class="btn-primary" id="confirmDeleteBtn">Delete Forever</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      
+      const inputField = modal.querySelector('#deletePasswordInput');
+      const confirmBtn = modal.querySelector('#confirmDeleteBtn');
+      const cancelBtn = modal.querySelector('#cancelDeleteBtn');
+      
+      const closeModal = () => modal.remove();
+      
+      const attemptDelete = () => {
+        if (inputField.value === DELETE_PASSWORD) {
+          deletePostById(postId);
+          closeModal();
+          showToast('🗑️ Post permanently deleted', '#ef4444');
+        } else {
+          showToast('❌ Incorrect password! Deletion denied.', '#f97316');
+          inputField.value = '';
+          inputField.focus();
+        }
+      };
+      
+      confirmBtn.addEventListener('click', attemptDelete);
+      cancelBtn.addEventListener('click', closeModal);
+      inputField.addEventListener('keypress', (e) => { if (e.key === 'Enter') attemptDelete(); });
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      inputField.focus();
+    }
+    
+    function deletePostById(id) { 
+      posts = posts.filter(p => p.id !== id); 
+      savePostsToStorage(); 
+      renderBlogPosts(); 
+    }
+    
+    // Convert file to base64 for storage
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({ dataURL: reader.result, name: file.name, type: file.type, size: file.size });
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+    
+    async function addNewPost(title, author, category, content, file) {
+      if (!title.trim() || !author.trim() || !content.trim()) { showToast('Please fill title, author and content', '#f97316'); return false; }
+      let attachmentData = null;
+      if (file) {
+        if (file.size > 5 * 1024 * 1024) {
+          showToast('Attachment too large (max 5MB)', '#f97316');
+          return false;
+        }
+        try {
+          const encoded = await fileToBase64(file);
+          attachmentData = { dataURL: encoded.dataURL, name: encoded.name, type: encoded.type };
+        } catch(err) {
+          showToast('Failed to attach file', '#ef4444');
+          return false;
+        }
+      }
+      const newPost = { 
+        id: Date.now().toString() + Math.random().toString(36).substr(2, 6), 
+        title: title.trim(), 
+        author: author.trim(), 
+        category: category.trim() || "Uncategorized", 
+        content: content.trim(), 
+        date: new Date().toISOString(),
+        attachment: attachmentData
+      };
+      posts.unshift(newPost);
+      savePostsToStorage(); 
+      renderBlogPosts(); 
+      return true;
+    }
+    
+    function showToast(message, bgColor = '#1e293b') {
+      let toast = document.getElementById('customToast');
+      if (!toast) { toast = document.createElement('div'); toast.id = 'customToast'; toast.style.cssText = 'position:fixed; bottom:25px; left:50%; transform:translateX(-50%); background:#1e293b; color:white; padding:12px 24px; border-radius:60px; font-weight:500; z-index:999; backdrop-filter:blur(12px); font-family:Inter;'; document.body.appendChild(toast); }
+      toast.style.backgroundColor = bgColor; toast.textContent = message; toast.style.opacity = '1'; setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2300);
+    }
+    
+    // Form with attachment preview
+    const formContainer = document.getElementById('formContainer');
+    let selectedAttachment = null;
+    const fileInput = document.getElementById('blogAttachment');
+    const previewDiv = document.getElementById('attachmentPreview');
+    
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        selectedAttachment = e.target.files[0];
+        previewDiv.innerHTML = `<div class="file-attach-chip"><i class="fas fa-file"></i> ${escapeHtml(selectedAttachment.name)} <button type="button" class="remove-attach" id="removeAttachBtn"><i class="fas fa-times-circle"></i></button></div>`;
+        document.getElementById('removeAttachBtn')?.addEventListener('click', () => {
+          selectedAttachment = null;
+          fileInput.value = '';
+          previewDiv.innerHTML = '';
+        });
+      } else {
+        selectedAttachment = null;
+        previewDiv.innerHTML = '';
+      }
+    });
+    
+    document.getElementById('newPostBtnNav').addEventListener('click', () => { formContainer.style.display = 'block'; formContainer.scrollIntoView({ behavior: 'smooth' }); });
+    document.getElementById('cancelPostBtn').addEventListener('click', () => { 
+      formContainer.style.display = 'none'; 
+      document.getElementById('blogTitle').value = ''; 
+      document.getElementById('blogAuthor').value = ''; 
+      document.getElementById('blogCategory').value = ''; 
+      document.getElementById('blogContent').value = '';
+      fileInput.value = '';
+      previewDiv.innerHTML = '';
+      selectedAttachment = null;
+    });
+    
+    document.getElementById('submitPostBtn').addEventListener('click', async () => { 
+      const success = await addNewPost(
+        document.getElementById('blogTitle').value,
+        document.getElementById('blogAuthor').value,
+        document.getElementById('blogCategory').value,
+        document.getElementById('blogContent').value,
+        selectedAttachment
+      );
+      if (success) { 
+        formContainer.style.display = 'none'; 
+        showToast('✨ Story published with attachment!', '#3b3bff'); 
+        document.getElementById('blogTitle').value = ''; 
+        document.getElementById('blogAuthor').value = ''; 
+        document.getElementById('blogCategory').value = ''; 
+        document.getElementById('blogContent').value = '';
+        fileInput.value = '';
+        previewDiv.innerHTML = '';
+        selectedAttachment = null;
+      } 
+    });
+    
+    document.getElementById('searchInput')?.addEventListener('input', () => renderBlogPosts());
+    
+    // ----- FULLSCREEN IFRAME LOGIC -----
+    const iframeView = document.getElementById('iframe-view');
+    const targetFrame = document.getElementById('target-frame');
+    const menuViewContainer = document.getElementById('menu-view');
+    
+    function openFullWindow(event, url) {
+        if (event) event.preventDefault();
+        if (!url) return;
+        targetFrame.src = url;
+        if (menuViewContainer) menuViewContainer.style.display = 'none';
+        document.querySelector('.hero').style.display = 'none';
+        const sectionTitleElem = document.querySelector('.section-title');
+        if (sectionTitleElem) sectionTitleElem.style.display = 'none';
+        const filterRow = document.querySelector('.section-title')?.parentElement;
+        if (filterRow) filterRow.style.display = 'none';
+        const blogGrid = document.getElementById('blogGrid');
+        if (blogGrid) blogGrid.style.display = 'none';
+        if (formContainer) formContainer.style.display = 'none';
+        const menuBtnSection = document.querySelector('.menu-view');
+        if (menuBtnSection) menuBtnSection.style.display = 'none';
+        iframeView.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeFullWindow(event) {
+        if (event) event.preventDefault();
+        targetFrame.src = '';
+        iframeView.style.display = 'none';
+        if (menuViewContainer) menuViewContainer.style.display = 'block';
+        document.querySelector('.hero').style.display = 'block';
+        const sectionTitleElem = document.querySelector('.section-title');
+        if (sectionTitleElem) sectionTitleElem.style.display = 'flex';
+        const filterRow = document.querySelector('.section-title')?.parentElement;
+        if (filterRow) filterRow.style.display = 'flex';
+        const blogGrid = document.getElementById('blogGrid');
+        if (blogGrid) blogGrid.style.display = 'grid';
+        const originalMenuView = document.querySelector('.menu-view');
+        if (originalMenuView) originalMenuView.style.display = 'flex';
+        document.body.style.overflow = '';
+        showToast('Returned to Velora dashboard', '#3b3bff');
+    }
+    
+    document.querySelectorAll('.menu-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const url = btn.getAttribute('data-url');
+            if (url) openFullWindow(e, url);
+            else showToast('No external link configured', '#f97316');
+        });
+    });
+    
+    const backBtn = document.getElementById('backButton');
+    if (backBtn) backBtn.addEventListener('click', (e) => { e.preventDefault(); closeFullWindow(e); });
+    
+    const allInternalLinks = document.querySelectorAll('.nav-links a, footer a');
+    allInternalLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (link.id === 'homeNav' || link.id === 'storiesNav' || link.id === 'inspireNav') {
+                if (iframeView.style.display === 'flex') closeFullWindow(e);
+                document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' });
+                showToast('✨ Welcome to Velora', '#3b3bff');
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+    
+    // Blog card full post modal with attachment support
+    document.addEventListener('click', (e) => {
+        const card = e.target.closest('.blog-card');
+        if (card && !e.target.closest('.delete-btn')) {
+            const postId = card.getAttribute('data-id');
+            const post = posts.find(p => p.id === postId);
+            if (post) showFullPostModal(post);
+        }
+    });
+    
+    function showFullPostModal(post) {
+        const modalDiv = document.createElement('div');
+        modalDiv.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; z-index:1000; padding:1rem;';
+        const modalContent = document.createElement('div');
+        modalContent.style.cssText = 'max-width:650px; width:100%; background:white; border-radius:2rem; padding:2rem; position:relative; box-shadow:0 40px 40px rgba(0,0,0,0.2); font-family:Inter; max-height: 85vh; overflow-y: auto;';
+        let attachmentHtml = '';
+        if (post.attachment) {
+          attachmentHtml = `<div style="margin: 1rem 0; background: #f8fafc; border-radius: 1rem; padding: 0.8rem; display: flex; align-items: center; gap: 12px;"><i class="fas fa-paperclip"></i><strong>Attachment:</strong> <a href="${post.attachment.dataURL}" target="_blank" style="color: var(--primary);">${escapeHtml(post.attachment.name)}</a> <span style="font-size:0.7rem;">(click to open)</span></div>`;
+        }
+        modalContent.innerHTML = `<button id="closeModalBtn" style="position:absolute; top:1rem; right:1.5rem; background:none; border:none; font-size:1.8rem; cursor:pointer;">&times;</button><div class="badge-category">${escapeHtml(post.category) || 'Story'}</div><h2 style="font-size:1.9rem; font-weight:800; margin:0.5rem 0;">${escapeHtml(post.title)}</h2><div style="display:flex; gap:12px; margin:1rem 0; color:#475569;"><span><i class="fas fa-user-pen"></i> ${escapeHtml(post.author)}</span><span><i class="far fa-calendar-alt"></i> ${formatDate(post.date)}</span></div><div style="line-height:1.6; white-space:pre-wrap;">${escapeHtml(post.content)}</div>${attachmentHtml}<hr style="margin:1rem 0;"><p style="color:#6c757d;"><i class="fas fa-feather"></i> Velora — keep inspiring.</p>`;
+        modalDiv.appendChild(modalContent);
+        document.body.appendChild(modalDiv);
+        const closeModal = () => modalDiv.remove();
+        modalContent.querySelector('#closeModalBtn').addEventListener('click', closeModal);
+        modalDiv.addEventListener('click', (e) => { if(e.target === modalDiv) closeModal(); });
+    }
+    
+    loadPostsFromStorage();
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && iframeView.style.display === 'flex') closeFullWindow(e);
+    });
+  </script>
+</body>
+</html>
